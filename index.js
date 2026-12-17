@@ -111,3 +111,20 @@ const questions = [
     explanation: "Dynamite became BTS's first Billboard Hot 100 number-one hit."
   }
 ];
+
+// console.log(questions[0].question);
+// console.log(questions[0].options);
+
+// FUNCTION TO DISPLAY A QUESTION
+function displayQuestion(question) {
+  console.log("\n" + question.question);
+
+  console.log("A. " + question.options.A);
+  console.log("B. " + question.options.B);
+  console.log("C. " + question.options.C);
+  console.log("D. " + question.options.D);
+}
+
+
+// TEMPORARY TEST
+displayQuestion(questions[0]);
