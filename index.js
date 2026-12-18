@@ -145,6 +145,19 @@ function getAnswer() {
     console.log("You selected: " + answer);
   });
 }
+// displayQuestion(questions[0]);
+// getAnswer();
+// FUNCTION TO CHECK THE PLAYER'S ANSWER
+function checkAnswer(answer, question) {
+  if (answer.toUpperCase() === question.answer) {
+    console.log("Correct! 🎉");
+  } else {
+    console.log("Incorrect!");
+  }
 
-displayQuestion(questions[0]);
-getAnswer();
+  console.log(question.explanation);
+}
+
+// TEST THE ANSWER CHECKING FUNCTION
+checkAnswer("C", questions[0]);
+checkAnswer("A", questions[0]);
