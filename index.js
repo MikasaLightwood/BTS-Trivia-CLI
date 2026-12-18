@@ -135,9 +135,19 @@ function displayQuestion(question) {
 }
 
 // Function to GET the Player's Answer
-function getAnswer() {
+function getAnswer(question) {
   rl.question("Your answer (A, B, C or D): ", function(answer) {
-    checkAnswer(answer, questions[0]);
+    checkAnswer(answer, question);
+
+    currentQuestionIndex += 1;
+
+    if (currentQuestionIndex < questions.length) {
+      startGame();
+    } else {
+      console.log("Game over!");
+      console.log("Final score: " + score);
+      rl.close();
+    }
   });
 }
 // Function to CHECK the Player's Answer
@@ -153,8 +163,18 @@ function checkAnswer(answer, question) {
   console.log("You score :", score);
 }
 
-displayQuestion(questions[0]);
-getAnswer();
+// Function to START GAME
+function startGame() {
+  const currentQuestion = questions[currentQuestionIndex];
+
+  displayQuestion(currentQuestion);
+  getAnswer(currentQuestion);
+}
 
 //Player's Score
 let score = 0;
+
+// Track the CURRENT question
+let currentQuestionIndex = 0;
+
+startGame();
