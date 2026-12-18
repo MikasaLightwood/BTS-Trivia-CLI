@@ -209,7 +209,7 @@ function checkAnswer(answer, question) {
   console.log("You score :", score);
 }
 
-// Funtion to MOVE to the NEXT question
+// Function to MOVE to the NEXT question
 function nextQuestion() {
   currentQuestionIndex += 1;
 
