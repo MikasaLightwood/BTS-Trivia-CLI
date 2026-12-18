@@ -140,13 +140,14 @@ function displayQuestion(question) {
 //displayQuestion(questions[0]);
 
 // FUNCTION TO GET THE PLAYER'S ANSWER
+// FUNCTION TO GET THE PLAYER'S ANSWER
 function getAnswer() {
   rl.question("Your answer (A, B, C or D): ", function(answer) {
-    console.log("You selected: " + answer);
+    checkAnswer(answer, questions[0]);
   });
 }
-// displayQuestion(questions[0]);
-// getAnswer();
+displayQuestion(questions[0]);
+getAnswer();
 // FUNCTION TO CHECK THE PLAYER'S ANSWER
 function checkAnswer(answer, question) {
   if (answer.toUpperCase() === question.answer) {
@@ -157,7 +158,3 @@ function checkAnswer(answer, question) {
 
   console.log(question.explanation);
 }
-
-// TEST THE ANSWER CHECKING FUNCTION
-checkAnswer("C", questions[0]);
-checkAnswer("A", questions[0]);
