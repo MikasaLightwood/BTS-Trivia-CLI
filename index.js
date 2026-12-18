@@ -127,6 +127,9 @@ const questions = [
 //Player's Score
 let score = 0;
 
+// Track the Player's ANSWERS
+const answerHistory = [];
+
 // Track the CURRENT question
 let currentQuestionIndex = 0;
 
@@ -157,21 +160,28 @@ function getAnswer(question) {
 
     if (currentQuestionIndex < questions.length) {
       startGame();
-    } else {
-      console.log("Game over!");
-      console.log("Final score: " + score);
-      rl.close();
-    }
+    }  else {
+  const correctAnswers = answerHistory.filter(function(result) {
+    return result === true;
   });
+  
+   console.log("Game over!");
+  console.log("Final score: " + correctAnswers.length + "/" + questions.length);
+
+  rl.close();
+    }
+ });
 }
 
 // Function to CHECK the Player's Answer
 function checkAnswer(answer, question) {
   if (answer.toUpperCase() === question.answer) {
     console.log("Correct! 🎉");
+    answerHistory.push(true);
     score += 1;
   } else {
     console.log("Incorrect!");
+    answerHistory.push(false);
   }
 
   console.log(question.explanation);
