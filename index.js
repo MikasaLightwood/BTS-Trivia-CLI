@@ -124,10 +124,7 @@ const questions = [
   }
 ];
 
-// console.log(questions[0].question);
-// console.log(questions[0].options);
-
-// FUNCTION TO DISPLAY A QUESTION
+// Function to DISPLAY question
 function displayQuestion(question) {
   console.log("\n" + question.question);
 
@@ -137,24 +134,27 @@ function displayQuestion(question) {
   console.log("D. " + question.options.D);
 }
 
-//displayQuestion(questions[0]);
-
-// FUNCTION TO GET THE PLAYER'S ANSWER
-// FUNCTION TO GET THE PLAYER'S ANSWER
+// Function to GET the Player's Answer
 function getAnswer() {
   rl.question("Your answer (A, B, C or D): ", function(answer) {
     checkAnswer(answer, questions[0]);
   });
 }
-displayQuestion(questions[0]);
-getAnswer();
-// FUNCTION TO CHECK THE PLAYER'S ANSWER
+// Function to CHECK the Player's Answer
 function checkAnswer(answer, question) {
   if (answer.toUpperCase() === question.answer) {
     console.log("Correct! 🎉");
+    score += 1;
   } else {
     console.log("Incorrect!");
   }
 
   console.log(question.explanation);
+  console.log("You score :", score);
 }
+
+displayQuestion(questions[0]);
+getAnswer();
+
+//Player's Score
+let score = 0;
