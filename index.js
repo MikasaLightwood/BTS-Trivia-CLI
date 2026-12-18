@@ -133,6 +133,18 @@ const answerHistory = [];
 // Track the CURRENT question
 let currentQuestionIndex = 0;
 
+// Set TIME LIMIT for each question
+const timeLimit = 15000;
+
+// STORE the timer
+let questionTimer;
+
+// STORE the CURRENT question
+let currentQuestion;
+
+// CHECK whether the current question has been answered
+let questionFinished = true;
+
 // Function to DISPLAY question
 function displayQuestion(question) {
   console.log("\n" + question.question);
@@ -144,34 +156,35 @@ function displayQuestion(question) {
 }
 
 // Function to GET the Player's Answer
-function getAnswer(question) {
-  rl.question("Your answer (A, B, C or D): ", function(answer) {
-    answer = answer.toUpperCase();
+// LISTEN FOR PLAYER INPUT
+rl.on("line", function(input) {
+  // Ignore input if the question is already finished
+  if (questionFinished) {
+    return;
+  }
 
-    if (answer !== "A" && answer !== "B" && answer !== "C" && answer !== "D") {
-      console.log("Invalid answer. Please choose A, B, C or D.");
-      getAnswer(question);
-      return;
-    }
+  // Convert answer to uppercase
+  const answer = input.trim().toUpperCase();
 
-    checkAnswer(answer, question);
+  // Check whether the answer is valid
+  if (answer !== "A" && answer !== "B" && answer !== "C" && answer !== "D") {
+    console.log("Invalid answer. Please choose A, B, C or D.");
+    return;
+  }
 
-    currentQuestionIndex += 1;
+  // Mark question as finished
+  questionFinished = true;
 
-    if (currentQuestionIndex < questions.length) {
-      startGame();
-    }  else {
-  const correctAnswers = answerHistory.filter(function(result) {
-    return result === true;
-  });
-  
-   console.log("Game over!");
-  console.log("Final score: " + correctAnswers.length + "/" + questions.length);
+  // Cancel the timer
+  clearTimeout(questionTimer);
 
-  rl.close();
-    }
- });
-}
+  // Check the player's answer
+  checkAnswer(answer, currentQuestion);
+
+  // Move to the next question
+  nextQuestion();
+});
+
 
 // Function to CHECK the Player's Answer
 function checkAnswer(answer, question) {
@@ -188,12 +201,46 @@ function checkAnswer(answer, question) {
   console.log("You score :", score);
 }
 
+// Funtion to MOVE to the NEXT question
+function nextQuestion() {
+  currentQuestionIndex += 1;
+
+  if (currentQuestionIndex < questions.length) {
+    startGame();
+  } else {
+    const correctAnswers = answerHistory.filter(function(result) {
+      return result === true;
+    });
+
+    console.log("Game over!");
+    console.log("Final score: " + correctAnswers.length + "/" + questions.length);
+
+    rl.close();
+  }
+}
+
 // Function to START GAME
 function startGame() {
-  const currentQuestion = questions[currentQuestionIndex];
+  currentQuestion = questions[currentQuestionIndex];
+
+  questionFinished = false;
 
   displayQuestion(currentQuestion);
-  getAnswer(currentQuestion);
+
+  // Display the answer prompt
+  process.stdout.write("Your answer (A, B, C or D): ");
+
+  // Start the question timer
+  questionTimer = setTimeout(function() {
+    questionFinished = true;
+
+    console.log("\nTime is up!");
+    console.log("You ran out of time. This question counts as incorrect.");
+
+    answerHistory.push(false);
+
+    nextQuestion();
+  }, timeLimit);
 }
 
 startGame();
