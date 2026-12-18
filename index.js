@@ -154,10 +154,13 @@ let questionFinished = true;
 function displayQuestion(question) {
   console.log("\n" + question.question);
 
-  console.log("A. " + question.options.A);
-  console.log("B. " + question.options.B);
-  console.log("C. " + question.options.C);
-  console.log("D. " + question.options.D);
+  const options = Object.entries(question.options);
+  let index = 0;
+
+  while (index < options.length) {
+    console.log(options[index][0] + ". " + options[index][1]);
+    index++;
+  }
 }
 
 // Function to GET the Player's Answer
