@@ -7,6 +7,11 @@ const rl = readline.createInterface({
   output: process.stdout
 });
 
+// LISTEN FOR PLAYER INPUT
+//rl.on("line", function(input) {
+  //console.log("You entered: " + input);
+//});
+
 // ARRAY OF BTS TRIVIA QUESTIONS
 // Each question is stored as an object.
 // Each object contains the question, four answer options,
