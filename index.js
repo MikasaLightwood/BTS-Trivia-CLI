@@ -1,4 +1,16 @@
+// IMPORT READLINE MODULE
+const readline = require("readline");
 
+// CREATE INTERFACE FOR USER INPUT
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+// ARRAY OF BTS TRIVIA QUESTIONS
+// Each question is stored as an object.
+// Each object contains the question, four answer options,
+// the correct answer and an explanation.
 const questions = [
   {
     question: "In which year did BTS officially debut?",
@@ -125,6 +137,14 @@ function displayQuestion(question) {
   console.log("D. " + question.options.D);
 }
 
+//displayQuestion(questions[0]);
 
-// TEMPORARY TEST
+// FUNCTION TO GET THE PLAYER'S ANSWER
+function getAnswer() {
+  rl.question("Your answer (A, B, C or D): ", function(answer) {
+    console.log("You selected: " + answer);
+  });
+}
+
 displayQuestion(questions[0]);
+getAnswer();
