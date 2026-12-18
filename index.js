@@ -124,6 +124,12 @@ const questions = [
   }
 ];
 
+//Player's Score
+let score = 0;
+
+// Track the CURRENT question
+let currentQuestionIndex = 0;
+
 // Function to DISPLAY question
 function displayQuestion(question) {
   console.log("\n" + question.question);
@@ -137,6 +143,14 @@ function displayQuestion(question) {
 // Function to GET the Player's Answer
 function getAnswer(question) {
   rl.question("Your answer (A, B, C or D): ", function(answer) {
+    answer = answer.toUpperCase();
+
+    if (answer !== "A" && answer !== "B" && answer !== "C" && answer !== "D") {
+      console.log("Invalid answer. Please choose A, B, C or D.");
+      getAnswer(question);
+      return;
+    }
+
     checkAnswer(answer, question);
 
     currentQuestionIndex += 1;
@@ -150,6 +164,7 @@ function getAnswer(question) {
     }
   });
 }
+
 // Function to CHECK the Player's Answer
 function checkAnswer(answer, question) {
   if (answer.toUpperCase() === question.answer) {
@@ -170,11 +185,5 @@ function startGame() {
   displayQuestion(currentQuestion);
   getAnswer(currentQuestion);
 }
-
-//Player's Score
-let score = 0;
-
-// Track the CURRENT question
-let currentQuestionIndex = 0;
 
 startGame();
