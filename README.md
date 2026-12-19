@@ -24,3 +24,11 @@ BTS Trivia CLI is an interactive, BTS-themed command-line quiz game built using 
 - Incorrect answers earn 0 points.
 - Players have 15 seconds to answer each question.
 - Unanswered questions count as incorrect.
+
+## How to Run the Game
+
+1. Clone the repository.
+2. Navigate to the project folder.
+3. Run the game using:
+
+   node index.js
