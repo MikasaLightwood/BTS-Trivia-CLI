@@ -1,13 +1,13 @@
-// IMPORT READLINE MODULE
+// Import readline module
 const readline = require("readline");
 
-// CREATE INTERFACE FOR USER INPUT
+// Create interface for user input
 const rl = readline.createInterface({
   input: process.stdin,
   output: process.stdout
 });
 
-// ARRAY OF BTS TRIVIA QUESTIONS
+// Array of BTS trivia questions
 // Each question is stored as an object.
 // Each object contains the question, four answer options,
 // the correct answer and an explanation.
@@ -124,37 +124,37 @@ const questions = [
   }
 ];
 
-//Player's Score
+// Track the player's score
 let score = 0;
 
-// Track the Player's ANSWERS
+// Track the player's answers
 const answerHistory = [];
 
-// Track the CURRENT question
+// Track the current question
 let currentQuestionIndex = 0;
 
-// Set TIME LIMIT for each question
+// Set the time limit for each question
 const timeLimit = 15000;
 
-// STORE the timer
+// Store the timer
 let questionTimer;
 
-// STORE the countdown interval
+// Store the countdown interval
 let countdownInterval;
 
-// STORE the countdown starting timer
+// Store the countdown starting timer
 let countdownStartTimer;
 
-// STORE the CURRENT question
+// Store the current question
 let currentQuestion;
 
-// CHECK whether the current question has been answered
+// Check whether the current question has been answered
 let questionFinished = true;
 
-// CHECK whether the game is transitioning between questions
+// Check whether the game is transitioning between questions
 let isTransitioning = false;
 
-// Function to DISPLAY question
+// Function to display question
 function displayQuestion(question) {
   console.log("\n" + question.question);
 
@@ -167,7 +167,7 @@ function displayQuestion(question) {
   }
 }
 
-// Function to GET the Player's Answer
+// Function to get the player's answer
 rl.on("line", function(input) {
 
   // Ignore input if the question is finished or transitioning
@@ -175,16 +175,16 @@ rl.on("line", function(input) {
     return;
   }
 
-  // Convert answer to uppercase
+  // Convert the answer to uppercase
   const answer = input.trim().toUpperCase();
 
   // Check whether the answer is valid
-  if (answer !== "A" && answer !== "B" && answer !== "C" && answer !== "D") {
+  if (!["A", "B", "C", "D"].includes(answer)) {
     console.log("Invalid answer. Please choose A, B, C or D.");
     return;
   }
 
-  // Mark question as finished
+  // Mark the question as finished
   questionFinished = true;
 
   // Cancel the timer
@@ -201,9 +201,9 @@ rl.on("line", function(input) {
   nextQuestion();
 });
 
-// Function to CHECK the Player's Answer
+// Function to check the player's answer
 function checkAnswer(answer, question) {
-  if (answer.toUpperCase() === question.answer) {
+  if (answer === question.answer) {
     console.log("Correct! 🎉");
     answerHistory.push(true);
     score += 1;
@@ -213,32 +213,32 @@ function checkAnswer(answer, question) {
   }
 
   console.log(question.explanation);
-  console.log("You score :", score);
+  console.log("You score:", score);
 }
 
-// Function to MOVE to the NEXT question
+// Function to move to the next question
 function nextQuestion() {
   isTransitioning = true;
 
-  currentQuestionIndex += 1;
+  currentQuestionIndex++;
 
   if (currentQuestionIndex < questions.length) {
-  setTimeout(function() {
-    startGame();
-  }, 500);
+    setTimeout(function() {
+      startGame();
+    }, 500);
   } else {
     const correctAnswers = answerHistory.filter(function(result) {
       return result === true;
     });
 
-    console.log("Game over!");
+    console.log("\nGame over!");
     console.log("Final score: " + correctAnswers.length + "/" + questions.length);
 
     rl.close();
   }
 }
 
-// Function to START GAME
+// Function to start the game
 function startGame() {
   currentQuestion = questions[currentQuestionIndex];
 
@@ -269,6 +269,9 @@ function startGame() {
   questionTimer = setTimeout(function() {
     questionFinished = true;
 
+    // Clear any unfinished input
+    rl.write(null, { ctrl: true, name: "u" });
+
     clearInterval(countdownInterval);
 
     console.log("\nTime is up!");
@@ -280,4 +283,5 @@ function startGame() {
   }, timeLimit);
 }
 
+// Start the quiz
 startGame();
