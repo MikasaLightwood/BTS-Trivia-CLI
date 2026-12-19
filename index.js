@@ -144,6 +144,12 @@ const timeLimit = 15000;
 // STORE the timer
 let questionTimer;
 
+// STORE the countdown interval
+let countdownInterval;
+
+// STORE the countdown starting timer
+let countdownStartTimer;
+
 // STORE the CURRENT question
 let currentQuestion;
 
@@ -185,6 +191,10 @@ rl.on("line", function(input) {
 
   // Cancel the timer
   clearTimeout(questionTimer);
+
+  // Cancel the countdown timers
+clearTimeout(countdownStartTimer);
+clearInterval(countdownInterval);
 
   // Check the player's answer
   checkAnswer(answer, currentQuestion);
@@ -238,10 +248,27 @@ function startGame() {
   // Display the answer prompt
   process.stdout.write("Your answer (A, B, C or D): ");
 
+  // Start countdown during the final 5 seconds
+  countdownStartTimer = setTimeout(function() {
+    let secondsRemaining = 5;
+
+    console.log("\n5 seconds remaining!");
+
+    countdownInterval = setInterval(function() {
+      secondsRemaining--;
+
+      if (secondsRemaining > 0) {
+        console.log(secondsRemaining + " seconds remaining!");
+      }
+    }, 1000);
+  }, timeLimit - 5000);
+
   // Start the question timer
   questionTimer = setTimeout(function() {
     questionFinished = true;
 
+    clearInterval(countdownInterval);
+    
     console.log("\nTime is up!");
     console.log("You ran out of time. This question counts as incorrect.");
 
