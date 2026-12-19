@@ -156,6 +156,9 @@ let currentQuestion;
 // CHECK whether the current question has been answered
 let questionFinished = true;
 
+// CHECK whether the game is transitioning between questions
+let isTransitioning = false;
+
 // Function to DISPLAY question
 function displayQuestion(question) {
   console.log("\n" + question.question);
@@ -170,10 +173,10 @@ function displayQuestion(question) {
 }
 
 // Function to GET the Player's Answer
-// LISTEN FOR PLAYER INPUT
 rl.on("line", function(input) {
-  // Ignore input if the question is already finished
-  if (questionFinished) {
+
+  // Ignore input if the question is finished or transitioning
+  if (questionFinished || isTransitioning) {
     return;
   }
 
@@ -193,8 +196,8 @@ rl.on("line", function(input) {
   clearTimeout(questionTimer);
 
   // Cancel the countdown timers
-clearTimeout(countdownStartTimer);
-clearInterval(countdownInterval);
+  clearTimeout(countdownStartTimer);
+  clearInterval(countdownInterval);
 
   // Check the player's answer
   checkAnswer(answer, currentQuestion);
@@ -202,7 +205,6 @@ clearInterval(countdownInterval);
   // Move to the next question
   nextQuestion();
 });
-
 
 // Function to CHECK the Player's Answer
 function checkAnswer(answer, question) {
@@ -221,10 +223,14 @@ function checkAnswer(answer, question) {
 
 // Function to MOVE to the NEXT question
 function nextQuestion() {
+  isTransitioning = true;
+
   currentQuestionIndex += 1;
 
   if (currentQuestionIndex < questions.length) {
+  setTimeout(function() {
     startGame();
+  }, 500);
   } else {
     const correctAnswers = answerHistory.filter(function(result) {
       return result === true;
@@ -242,6 +248,7 @@ function startGame() {
   currentQuestion = questions[currentQuestionIndex];
 
   questionFinished = false;
+  isTransitioning = false;
 
   displayQuestion(currentQuestion);
 
@@ -268,7 +275,7 @@ function startGame() {
     questionFinished = true;
 
     clearInterval(countdownInterval);
-    
+
     console.log("\nTime is up!");
     console.log("You ran out of time. This question counts as incorrect.");
 
